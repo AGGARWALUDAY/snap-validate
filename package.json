@@ -1,6 +1,6 @@
 {
   "name": "snap-validate",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Zero-dependency, under-5KB validation library for common patterns. CJS + ESM, Standard Schema support, no TypeScript compiler required.",
   "main": "src/index.js",
   "types": "types/index.d.ts",
@@ -65,8 +65,8 @@
   "homepage": "https://github.com/aniru-dh21/snap-validate#readme",
   "overrides": {
     "js-yaml": "^4.3.2",
-    "glob": "^14.0.3",
-    "minimatch": "^11.0.4"
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
   },
   "devDependencies": {
     "@babel/core": "^7.24.0",
@@ -127,5 +127,10 @@
       "path": "src/index.js",
       "limit": "5 kB"
     }
-  ]
+  ],
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "fsevents@2.3.3": true
+  }
 }
