@@ -17,7 +17,6 @@ A server action receives the submitted `FormData`. Convert it with `Object.fromE
 ```js
 // app/actions.js
 'use server';
-
 import { validators, safeParse } from 'snap-validate';
 
 const signupSchema = {
@@ -44,7 +43,6 @@ export async function signup(previousState, formData) {
 ```js
 // app/page.js
 'use client';
-
 import { useActionState } from 'react';
 import { signup } from './actions';
 
@@ -55,8 +53,10 @@ export default function Page() {
     <form action={formAction}>
       <input name="email" />
       {state.errors.email && <p>{state.errors.email[0]}</p>}
+
       <input name="age" />
       {state.errors.age && <p>{state.errors.age[0]}</p>}
+
       <button type="submit">Sign up</button>
       {state.created && <p>Created {state.created}</p>}
     </form>
@@ -99,13 +99,14 @@ A valid submission returns `{ "errors": {}, "created": "ana@example.com" }`, whe
 
 ## Async checks
 
-A database check is an async rule, and `safeParse` cannot run one — it throws with
-`safeParse: this schema has async rules; use safeParseAsync instead`. Declare the rule with
-`customAsync` and use `safeParseAsync`:
+A database check is an async rule, and `safeParse` cannot run one — it throws with `safeParse: this schema has async rules; use safeParseAsync instead`. Declare the rule with `customAsync` and use `safeParseAsync`:
 
 ```js
 // app/actions.js
+'use server';
 import { validators, safeParseAsync } from 'snap-validate';
+
+// isEmailTaken is your own database lookup, e.g. a Prisma or SQL query.
 
 const signupSchema = {
   email: (value) =>
@@ -125,5 +126,4 @@ export async function signup(previousState, formData) {
 }
 ```
 
-`safeParseAsync` returns the same `{ success, data, error }` shape, so the client component does not
-change. Keep the action `async` either way: a server action always returns a promise.
+`safeParseAsync` returns the same `{ success, data, error }` shape, so the client component does not change. Keep the action `async` either way: a server action always returns a promise.
