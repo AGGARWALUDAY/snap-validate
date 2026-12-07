@@ -676,6 +676,52 @@ describe('Snap Validate Tests', () => {
       expect(result.isValid).toBe(false);
       expect(result.errors).toContain('Invalid zip code format');
     });
+
+    test('should validate French postcode', () => {
+      const result = validators.zipCode('75008', 'fr').validate();
+      expect(result.isValid).toBe(true);
+    });
+
+    test('should validate French postcode with a leading zero', () => {
+      const result = validators.zipCode('01000', 'fr').validate();
+      expect(result.isValid).toBe(true);
+    });
+
+    test('should reject French postcode with 4 digits', () => {
+      const result = validators.zipCode('7500', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
+    test('should reject French postcode with 6 digits', () => {
+      const result = validators.zipCode('750081', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
+    test('should reject French postcode with alphabetic characters', () => {
+      const result = validators.zipCode('7500a', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
+    test('should reject French postcode with embedded spaces', () => {
+      const result = validators.zipCode('75 008', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
+    test('should reject US ZIP+4 format for France', () => {
+      const result = validators.zipCode('12345-6789', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
+    test('should reject empty French postcode', () => {
+      const result = validators.zipCode('', 'fr').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toEqual(['Zip code is required']);
+    });
     test('should validate Indian PIN code', () => {
       const result = validators.zipCode('110001', 'in').validate();
       expect(result.isValid).toBe(true);
@@ -706,9 +752,9 @@ describe('Snap Validate Tests', () => {
     });
 
     test('should report an unknown country instead of checking as US', () => {
-      const result = validators.zipCode('12345', 'fr').validate();
+      const result = validators.zipCode('12345', 'zz').validate();
       expect(result.isValid).toBe(false);
-      expect(result.errors).toEqual(['Unsupported country code: fr']);
+      expect(result.errors).toEqual(['Unsupported country code: zz']);
     });
 
     test('should accept country codes in any case', () => {
@@ -731,7 +777,7 @@ describe('Snap Validate Tests', () => {
     });
 
     test('should report only "required" for an empty zip with an unknown country', () => {
-      expect(validators.zipCode('', 'fr').validate().errors).toEqual([
+      expect(validators.zipCode('', 'zz').validate().errors).toEqual([
         'Zip code is required'
       ]);
     });
