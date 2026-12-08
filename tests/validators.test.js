@@ -784,6 +784,12 @@ describe('Snap Validate Tests', () => {
       expect(result.errors).toContain('Invalid zip code format');
     });
 
+    test('should reject Dutch postcode starting with zero', () => {
+      const result = validators.zipCode('0123 AB', 'nl').validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Invalid zip code format');
+    });
+
     test('should reject Dutch postcode with 5 digits', () => {
       const result = validators.zipCode('10123 AB', 'nl').validate();
       expect(result.isValid).toBe(false);

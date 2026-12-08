@@ -9,7 +9,7 @@ const zipRegex = {
   in: /^[1-9]\d{5}$/,
   au: /^\d{4}$/,
   fr: /^\d{5}$/,
-  nl: /^\d{4} ?[A-Z]{2}$/i
+  nl: /^[1-9]\d{3} ?[A-Z]{2}$/i
 };
 
 const zipCode = (value, country = 'us') => {
